@@ -38,7 +38,7 @@ jobs:
       group: placeholder-release
       cancel-in-progress: false
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/setup-python@v2
         with:
@@ -48,13 +48,12 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.ref }}
-          token: ${{ secrets.GH_TOKEN }}
       - name: Pin release to triggering commit
         run: git reset --hard "$GITHUB_SHA"
       - name: Semantic Release
         uses: python-semantic-release/python-semantic-release@v10.7.0
         with:
-          github_token: ${{ secrets.GH_TOKEN }}
+          github_token: ${{ github.token }}
           git_committer_name: github-actions
           git_committer_email: github-actions@github.com
 
